@@ -1,0 +1,13 @@
+.git
+.venv
+.env
+var
+**/__pycache__
+.pytest_cache
+.ruff_cache
+docs
+tests
+testes
+*.md
+!README.md
+.mermaid-out

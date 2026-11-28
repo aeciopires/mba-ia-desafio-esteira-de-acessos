@@ -1,7 +1,7 @@
 [project]
 name = "nimbus"
-version = "0.1.0"
-description = "Sistemas simulados, diretório e verificador da empresa Nimbus"
+version = "1.0.0"
+description = "Esteira de acessos da Nimbus (Google ADK) com os sistemas simulados, o diretório e o verificador"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",
@@ -9,17 +9,30 @@ dependencies = [
     "mcp>=1.20,<2",
     "pydantic",
     "httpx",
+    "google-adk==2.14.1",
+    "pydantic-settings==2.15.0",
+    "prometheus-client==0.26.0",
+    "opentelemetry-exporter-otlp-proto-grpc==1.45.2",
+    "opentelemetry-instrumentation-fastapi==0.66b2",
+    "opentelemetry-instrumentation-httpx==0.66b2",
+    "python-json-logger==4.2.0",
+    "aiosqlite==0.22.1",
+    "python-dotenv==1.2.3",
 ]
 
 [dependency-groups]
 dev = [
     "pytest",
+    "pytest-asyncio==1.5.0",
+    "respx==0.23.1",
+    "ruff==0.17.6",
 ]
 
 [project.scripts]
 nimbus-sistemas = "nimbus.sistemas:main"
 nimbus-diretorio = "nimbus.diretorio_mcp:main"
 nimbus-verificar = "nimbus.verificar:main"
+access-pipeline-api = "access_pipeline.main:main"
 
 [build-system]
 requires = ["uv_build"]
@@ -27,6 +40,20 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
+module-name = ["nimbus", "access_pipeline"]
 
 [tool.pytest.ini_options]
-testpaths = ["testes"]
+testpaths = ["testes", "tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: end-to-end tests that need the Nimbus services and the API running",
+]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = ["nimbus", "testes", "dados"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101", "S603", "S607"]

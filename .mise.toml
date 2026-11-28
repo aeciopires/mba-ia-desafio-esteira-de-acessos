@@ -1,0 +1,8 @@
+# Tool versions managed by mise (https://mise.jdx.dev).
+# Docker, Docker Compose and Colima are installed by the operating system, not by mise.
+[tools]
+python = "3.12.16"
+uv = "0.13.10"
+
+[settings]
+experimental = false
